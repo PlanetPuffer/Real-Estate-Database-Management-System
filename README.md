@@ -11,7 +11,7 @@ The Django backend models a real estate database and exposes each table as a CRU
 - Buildings: buildings on a parcel with a developer, floor area and storeys, specialised into commercial (industry, desks) and residential (bedrooms, bathrooms).
 - Renters: tenants of a building, with monthly cost and lease duration.
 
-Endpoints are registered under `/` (`city`, `neighborhood`, `land`, `developer`, `owner`, `personOwner`, `companyOwner`, `bankOwner`, `ownsRelation`, `building`, `commercialBuilding`, `residentialBuilding`, `renter`) and the Django admin is at `/admin/`. Data is stored in SQLite.
+Endpoints are registered under `/` (`city`, `neighborhood`, `land`, `developer`, `owner`, `personOwner`, `companyOwner`, `bankOwner`, `ownsRelation`, `building`, `commercialBuilding`, `residentialBuilding`, `renter`) and the Django admin is at `/admin/`. Data is stored in a local SQLite database created by `migrate` (not committed).
 
 The React app in `src/frontend` is an early scaffold: it renders a placeholder page and does not call the API yet.
 
@@ -34,7 +34,8 @@ source venv/bin/activate        # Windows: venv\Scripts\activate
 pip install -r requirements.txt
 cd src/WebApp
 export DJANGO_SECRET_KEY=your-django-secret-key    # see .env.example
-python manage.py migrate
+python manage.py migrate               # creates the SQLite database
+python manage.py createsuperuser       # optional, for the /admin/ site
 python manage.py runserver
 ```
 
@@ -68,6 +69,5 @@ src/WebApp/             Django project
   WebApp/               settings and URL routing
   api/                  models, serializers, viewsets, migrations
   pages/                placeholder app
-  db.sqlite3            SQLite database
 src/frontend/           React scaffold
 ```

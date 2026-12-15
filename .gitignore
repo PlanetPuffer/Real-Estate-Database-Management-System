@@ -24,3 +24,6 @@ dist/
 .vs/
 .vscode/
 .ipynb_checkpoints/
+
+# Local database
+*.sqlite3
