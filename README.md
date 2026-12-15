@@ -24,7 +24,7 @@ The React app in `src/frontend` is an early scaffold: it renders a placeholder p
 
 ## Running it
 
-Django 3.1 needs Python 3.9 or older.
+Django 3.1.7 supports Python 3.6–3.9 (3.9 recommended).
 
 Backend:
 
@@ -33,7 +33,7 @@ python -m venv venv
 source venv/bin/activate        # Windows: venv\Scripts\activate
 pip install -r requirements.txt
 cd src/WebApp
-export DJANGO_SECRET_KEY=your-django-secret-key    # see .env.example
+export DJANGO_SECRET_KEY=your-django-secret-key    # see env.export.example
 python manage.py migrate               # creates the SQLite database
 python manage.py createsuperuser       # optional, for the /admin/ site
 python manage.py runserver
@@ -59,7 +59,7 @@ The dev server runs at http://localhost:3000, which is the origin the backend al
 
 | Variable | Purpose |
 |---|---|
-| `DJANGO_SECRET_KEY` | Django secret key, required; see `src/WebApp/.env.example` |
+| `DJANGO_SECRET_KEY` | Django secret key, required; Django does not read `.env` files, so `export` it in your shell (or `source` the example file); see `src/WebApp/env.export.example` |
 
 ## Project structure
 

@@ -27,3 +27,4 @@ dist/
 
 # Local database
 *.sqlite3
+env.export
